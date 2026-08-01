@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Furina</title>
+    <style>
+        body {
+            background-color: #d3dae8;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .title {
+            color: #5e4425;
+            font-family: 'Curlz MT', 'Comic Sans MS', cursive, sans-serif;
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        canvas {
+            background-color: #d3dae8;
+            border-radius: 12px;
+        }
+
+        .btn-surprise {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #ff6600;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.05);
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="title">Happy Birthday Furina</div>
+    <canvas id="cakeCanvas" width="500" height="450"></canvas>
+    <button class="btn-surprise" onclick="playConfetti()">Tiup Lilin & Lempar Konfeti! 🎉</button>
+
+    <script>
+        const canvas = document.getElementById('cakeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const colors = {
+            light_green: "#c5e8c8",
+            medium_green: "#a3d2a7",
+            light_yellow: "#f7e8aa",
+            cream: "#fffceb",
+            brown: "#8b5a2b",
+            dark_brown: "#5e4425",
+            orange: "#ffa500",
+            teal: "#66cccc",
+            flame_orange: "#ff6600",
+            sky_blue: "#87ceeb",
+            light_steel: "#b0c4de",
+            confetti: ["#4CAF50", "#FFC107", "#2196F3", "#FF5722", "#9C27B0", "#3F51B5", "#00BCD4", "#009688"]
+        };
+
+        const cx = 250;
+        const cy = 260;
+
+        function drawEllipse(x, y, rx, ry, fillColor, strokeColor, strokeWidth = 2) {
+            ctx.beginPath();
+            ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+            if (fillColor) {
+                ctx.fillStyle = fillColor;
+                ctx.fill();
+            }
+            if (strokeColor) {
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = strokeWidth;
+                ctx.stroke();
+            }
+        }
+
+        function drawCandle(x, y, height) {
+            // Body lilin
+            ctx.beginPath();
+            ctx.fillStyle = colors.teal;
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 2;
+            ctx.rect(x - 5, y - height, 10, height);
+            ctx.fill();
+            ctx.stroke();
+
+            // Garis hiasan lilin
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 2;
+            for(let i = 1; i <= 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(x - 5, y - (height / 4) * i);
+                ctx.lineTo(x + 5, y - (height / 4) * i - 3);
+                ctx.stroke();
+            }
+
+            // Sumbu
+            ctx.beginPath();
+            ctx.strokeStyle = "#333";
+            ctx.lineWidth = 2;
+            ctx.moveTo(x, y - height);
+            ctx.lineTo(x, y - height - 8);
+            ctx.stroke();
+
+            // Api
+            drawEllipse(x, y - height - 15, 5, 10, colors.flame_orange, "#ffcc00", 1);
+        }
+
+        function drawCake() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Confetti Latar Belakang
+            for (let i = 0; i < 70; i++) {
+                let rx = Math.random() * canvas.width;
+                let ry = Math.random() * canvas.height;
+                let size = Math.random() * 4 + 2;
+                let color = colors.confetti[Math.floor(Math.random() * colors.confetti.length)];
+                drawEllipse(rx, ry, size, size, color, null);
+            }
+
+            // Layer 1 (Bawah)
+            drawEllipse(cx, cy + 40, 150, 50, colors.medium_green, "white", 3);
+            drawEllipse(cx, cy, 150, 50, colors.light
